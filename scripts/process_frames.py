@@ -3,8 +3,8 @@
 import os, glob
 from PIL import Image, ImageFilter
 
-SRC = "assests/watch frames"
-OUT = "app/public/frames"
+SRC = "watch frames"
+OUT = "public/frames"
 TARGET_W = 1280
 QUALITY = 74
 
