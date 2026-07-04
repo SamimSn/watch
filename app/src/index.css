@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-ink: #16151a;
+  --color-ink-soft: #4a4952;
+  --color-ink-faint: #83828d;
+  --color-platinum: #c6c6cc;
+  --color-porcelain: #f4f3f1;
+  --color-gold: #9a7b41;
+  --color-gold-bright: #c2a25e;
+  --color-line: rgba(22, 21, 26, 0.12);
+}
+
+:root {
+  color-scheme: light;
+  --bg-studio: #c4c4ca;
+}
+
+* { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+html { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background: var(--bg-studio);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection { background: var(--color-gold); color: #fff; }
+
+/* Refined scrollbar */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #b7b7be; }
+::-webkit-scrollbar-thumb { background: #86868f; border-radius: 20px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+/* ---- Typographic helpers ---- */
+.font-serif { font-family: var(--font-serif); }
+.eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+}
+.text-balance { text-wrap: balance; }
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(100deg, #7c6132 0%, #c2a25e 45%, #e7d19a 60%, #9a7b41 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline divider with center gold node */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-line) 20%, var(--color-line) 80%, transparent);
+}
+
+/* Soft light scrim behind overlay text for legibility over photo */
+.scrim-radial {
+  background: radial-gradient(60% 90% at 50% 50%, rgba(232,232,235,0.85) 0%, rgba(232,232,235,0.45) 45%, transparent 75%);
+}
+
+/* Positioning context for cinematic copy blocks. On phones the watch renders
+   as a centred strip, so copy sits in the clean band with no scrim needed. */
+.act-copy { position: relative; z-index: 1; }
+
+/* Film grain + vignette for cinematic richness */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+.btn-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1a1712;
+  background: linear-gradient(135deg, #d9bd7e, #b18f4c 55%, #d9bd7e);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.5s;
+  box-shadow: 0 12px 40px -12px rgba(154,123,65,0.6);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 20px 50px -14px rgba(154,123,65,0.75); }
+.btn-gold::before {
+  content: "";
+  position: absolute; top: 0; left: -80%;
+  width: 60%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.btn-gold:hover::before { left: 130%; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.6rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  backdrop-filter: blur(4px);
+}
+.btn-ghost:hover { border-color: var(--color-gold); color: var(--color-gold); background: rgba(255,255,255,0.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
