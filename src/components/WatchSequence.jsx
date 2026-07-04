@@ -51,6 +51,11 @@ function drawFrame(ctx, img, cw, ch) {
     dw = cw
     dh = cw / ir
   }
+  // Pull back from a tight cover so the watch isn't cropped/oversized. The page
+  // background matches the studio frame, so the small inset stays seamless.
+  const ZOOM = 0.86
+  dw *= ZOOM
+  dh *= ZOOM
   dx = (cw - dw) / 2
   dy = (ch - dh) / 2
   ctx.drawImage(img, dx, dy, dw, dh)
